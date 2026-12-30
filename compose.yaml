@@ -1,0 +1,34 @@
+name: versionskewbench
+x-agent: &agent
+  build: .
+  init: true
+services:
+  coordinator:
+    <<: *agent
+    command: [serve, coordinator]
+  order:
+    <<: *agent
+    command: [serve, order]
+  inventory:
+    <<: *agent
+    command: [serve, inventory]
+  picking:
+    <<: *agent
+    command: [serve, picking]
+  routing:
+    <<: *agent
+    command: [serve, routing]
+  packing:
+    <<: *agent
+    command: [serve, packing]
+  billing:
+    <<: *agent
+    command: [serve, billing]
+  dashboard:
+    <<: *agent
+    command: [dashboard]
+    depends_on: [coordinator, order, inventory, picking, routing, packing, billing]
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["reports:/app/runs"]
+volumes:
+  reports:

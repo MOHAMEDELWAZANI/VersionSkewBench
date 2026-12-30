@@ -1,0 +1,439 @@
+{
+  "card": {
+    "name": "coordinator",
+    "description": "Warehouse coordinator agent",
+    "version": "1.0.0",
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+    },
+    "defaultInputModes": [
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "skills": [
+      {
+        "id": "fulfill",
+        "name": "fulfill",
+        "description": "fulfill",
+        "tags": [
+          "coordinator"
+        ]
+      }
+    ],
+    "supportedInterfaces": [
+      {
+        "url": "http://127.0.0.1:8310/rpc",
+        "protocolBinding": "JSONRPC",
+        "protocolVersion": "1.0"
+      }
+    ]
+  },
+  "request": {
+    "packet": {
+      "jsonrpc": "2.0",
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "case-3",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "data": {
+                "skill": "fulfill",
+                "policy": "fallback",
+                "order": {
+                  "id": "InteropPython",
+                  "sku": "P17",
+                  "qty": 1,
+                  "zone": "A",
+                  "priority": "normal"
+                }
+              },
+              "mediaType": "application/json"
+            }
+          ]
+        },
+        "configuration": {}
+      },
+      "id": 1
+    },
+    "headers": {
+      "a2a-version": "1.0",
+      "accept": "application/json",
+      "content-type": "application/json"
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "message": {
+        "role": "ROLE_AGENT",
+        "messageId": "17cc8448-c494-4d31-a6c8-6e16aac7bf88",
+        "parts": [
+          {
+            "data": {
+              "status": "confirmed",
+              "trace": [
+                {
+                  "agent": "order",
+                  "wanted": "validate",
+                  "card": "1.0.0",
+                  "source": "live",
+                  "inspected": "1.0.0",
+                  "sent": true,
+                  "decision": "compatible",
+                  "protocol": "1.0",
+                  "operation": "validate",
+                  "reason": "",
+                  "request": {
+                    "skill": "validate",
+                    "order": {
+                      "id": "InteropPython",
+                      "sku": "P17",
+                      "qty": 1,
+                      "zone": "A",
+                      "priority": "normal"
+                    }
+                  },
+                  "reply": {
+                    "valid": true,
+                    "sku": "P17"
+                  }
+                },
+                {
+                  "agent": "inventory",
+                  "wanted": "hold_one",
+                  "card": "1.0.0",
+                  "source": "verified",
+                  "inspected": "1.0.0",
+                  "sent": true,
+                  "decision": "compatible",
+                  "protocol": "1.0",
+                  "operation": "hold_one",
+                  "reason": "",
+                  "request": {
+                    "skill": "hold_one",
+                    "order": {
+                      "id": "InteropPython",
+                      "sku": "P17",
+                      "qty": 1,
+                      "zone": "A",
+                      "priority": "normal"
+                    }
+                  },
+                  "reply": {
+                    "available": true
+                  }
+                },
+                {
+                  "agent": "picking",
+                  "wanted": "pick",
+                  "card": "1.0.0",
+                  "source": "live",
+                  "inspected": "1.0.0",
+                  "sent": true,
+                  "decision": "fallback",
+                  "protocol": "0.3",
+                  "operation": "pick",
+                  "reason": "Use legacy message/send",
+                  "request": {
+                    "skill": "pick",
+                    "order": {
+                      "id": "InteropPython",
+                      "sku": "P17",
+                      "qty": 1,
+                      "zone": "A",
+                      "priority": "normal"
+                    },
+                    "rush": false
+                  },
+                  "reply": {
+                    "pick": "PK-InteropPython",
+                    "units": 1,
+                    "priority": "normal"
+                  }
+                },
+                {
+                  "agent": "routing",
+                  "wanted": "route",
+                  "card": "1.0.0",
+                  "source": "live",
+                  "inspected": "1.0.0",
+                  "sent": true,
+                  "decision": "compatible",
+                  "protocol": "1.0",
+                  "operation": "route",
+                  "reason": "",
+                  "request": {
+                    "skill": "route",
+                    "order": {
+                      "id": "InteropPython",
+                      "sku": "P17",
+                      "qty": 1,
+                      "zone": "A",
+                      "priority": "normal"
+                    },
+                    "aisle": "A"
+                  },
+                  "reply": {
+                    "dock": "A",
+                    "lane": "A-P17"
+                  }
+                },
+                {
+                  "agent": "packing",
+                  "wanted": "pack",
+                  "card": "1.0.0",
+                  "source": "live",
+                  "inspected": "1.0.0",
+                  "sent": true,
+                  "decision": "compatible",
+                  "protocol": "1.0",
+                  "operation": "pack",
+                  "reason": "",
+                  "request": {
+                    "skill": "pack",
+                    "order": {
+                      "id": "InteropPython",
+                      "sku": "P17",
+                      "qty": 1,
+                      "zone": "A",
+                      "priority": "normal"
+                    },
+                    "picked": {
+                      "pick": "PK-InteropPython",
+                      "units": 1,
+                      "priority": "normal"
+                    },
+                    "routed": {
+                      "dock": "A",
+                      "lane": "A-P17"
+                    }
+                  },
+                  "reply": {
+                    "packed": true,
+                    "units": 1,
+                    "destination": "A"
+                  }
+                },
+                {
+                  "agent": "billing",
+                  "wanted": "bill",
+                  "card": "1.0.0",
+                  "source": "live",
+                  "inspected": "1.0.0",
+                  "sent": true,
+                  "decision": "compatible",
+                  "protocol": "1.0",
+                  "operation": "bill",
+                  "reason": "",
+                  "request": {
+                    "skill": "bill",
+                    "order": {
+                      "id": "InteropPython",
+                      "sku": "P17",
+                      "qty": 1,
+                      "zone": "A",
+                      "priority": "normal"
+                    },
+                    "package": {
+                      "packed": true,
+                      "units": 1,
+                      "destination": "A"
+                    }
+                  },
+                  "reply": {
+                    "paid": true,
+                    "cents": 85000
+                  }
+                }
+              ],
+              "discoveries": 7,
+              "coordinator": 1,
+              "amount": 85000
+            },
+            "mediaType": "application/json"
+          }
+        ]
+      }
+    }
+  },
+  "records": {
+    "order": {
+      "records": {
+        "InteropPython": {
+          "input": {
+            "skill": "validate",
+            "order": {
+              "id": "InteropPython",
+              "sku": "P17",
+              "qty": 1,
+              "zone": "A",
+              "priority": "normal"
+            }
+          },
+          "result": {
+            "valid": true,
+            "sku": "P17"
+          },
+          "version": 1
+        }
+      },
+      "executions": [
+        "InteropPython"
+      ]
+    },
+    "inventory": {
+      "records": {
+        "InteropPython": {
+          "input": {
+            "skill": "hold_one",
+            "order": {
+              "id": "InteropPython",
+              "sku": "P17",
+              "qty": 1,
+              "zone": "A",
+              "priority": "normal"
+            }
+          },
+          "result": {
+            "available": true
+          },
+          "version": 1
+        }
+      },
+      "executions": [
+        "InteropPython"
+      ],
+      "stock": {
+        "P17": 0,
+        "P22": 2,
+        "P00": 0
+      },
+      "reservations": {
+        "InteropPython": {
+          "sku": "P17",
+          "qty": 1
+        }
+      }
+    },
+    "picking": {
+      "records": {
+        "InteropPython": {
+          "input": {
+            "skill": "pick",
+            "order": {
+              "id": "InteropPython",
+              "sku": "P17",
+              "qty": 1,
+              "zone": "A",
+              "priority": "normal"
+            },
+            "rush": false
+          },
+          "result": {
+            "pick": "PK-InteropPython",
+            "units": 1,
+            "priority": "normal"
+          },
+          "version": 1
+        }
+      },
+      "executions": [
+        "InteropPython"
+      ]
+    },
+    "routing": {
+      "records": {
+        "InteropPython": {
+          "input": {
+            "skill": "route",
+            "order": {
+              "id": "InteropPython",
+              "sku": "P17",
+              "qty": 1,
+              "zone": "A",
+              "priority": "normal"
+            },
+            "aisle": "A"
+          },
+          "result": {
+            "dock": "A",
+            "lane": "A-P17"
+          },
+          "version": 1
+        }
+      },
+      "executions": [
+        "InteropPython"
+      ]
+    },
+    "packing": {
+      "records": {
+        "InteropPython": {
+          "input": {
+            "skill": "pack",
+            "order": {
+              "id": "InteropPython",
+              "sku": "P17",
+              "qty": 1,
+              "zone": "A",
+              "priority": "normal"
+            },
+            "picked": {
+              "pick": "PK-InteropPython",
+              "units": 1,
+              "priority": "normal"
+            },
+            "routed": {
+              "dock": "A",
+              "lane": "A-P17"
+            }
+          },
+          "result": {
+            "packed": true,
+            "units": 1,
+            "destination": "A"
+          },
+          "version": 1
+        }
+      },
+      "executions": [
+        "InteropPython"
+      ]
+    },
+    "billing": {
+      "records": {
+        "InteropPython": {
+          "input": {
+            "skill": "bill",
+            "order": {
+              "id": "InteropPython",
+              "sku": "P17",
+              "qty": 1,
+              "zone": "A",
+              "priority": "normal"
+            },
+            "package": {
+              "packed": true,
+              "units": 1,
+              "destination": "A"
+            }
+          },
+          "result": {
+            "paid": true,
+            "cents": 85000
+          },
+          "version": 1
+        }
+      },
+      "executions": [
+        "InteropPython"
+      ]
+    }
+  }
+}
