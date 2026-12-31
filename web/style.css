@@ -254,3 +254,11 @@ body.dark .bar>div+div{background:#33363c}
   header .tools{gap:5px}
   .tools .outline:not(.theme){padding:9px 8px;gap:6px}
 }
+.investigation{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:18px 0}
+.investigation h3{font-size:20px;margin-bottom:8px}
+.investigation textarea{width:100%;margin:10px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;resize:vertical}
+.investigation .tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.investigation p{margin:8px 0;overflow-wrap:anywhere}
+.investigation output{display:block;margin-top:10px}
+.investigation .origin{color:var(--good);font-weight:600}
+.investigation pre{white-space:pre-wrap;overflow-wrap:anywhere}

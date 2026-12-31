@@ -17,7 +17,9 @@ class Inventory:
             return {"available": True}
         if self.stock[sku] < qty:
             return {"available": False}
-        reserve = payload["skill"] == "hold_one" or (version == 2 and payload.get("reserve"))
+        reserve = payload["skill"] == "hold_one" or (
+            version == 2 and (payload["skill"] == "reserve_inventory_v2" or payload.get("reserve") is True)
+        )
         if reserve:
             self.stock[sku] -= qty
             self.reservations[order["id"]] = {"sku": sku, "qty": qty}

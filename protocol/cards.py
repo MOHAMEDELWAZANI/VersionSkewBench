@@ -26,6 +26,13 @@ def agent_card(name, version, protocol):
             for s in skills
         ],
     }
+    if name == "inventory" and version == 2:
+        reserve = next(s for s in card["skills"] if s["id"] == "reserve_inventory_v2")
+        reserve["description"] = "Reserve stock once per order ID. Also accepts check with reserve=true."
+        reserve["examples"] = [
+            '{"skill":"reserve_inventory_v2","order":{"id":"Amal","sku":"P17","qty":1}}',
+            '{"skill":"check","reserve":true,"order":{"id":"Amal","sku":"P17","qty":1}}',
+        ]
     if protocol == "0.3":
         card.update(url=url, protocolVersion="0.3.0", preferredTransport="JSONRPC")
     else:

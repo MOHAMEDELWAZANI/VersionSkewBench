@@ -1,6 +1,6 @@
-async function sdkProbe(pythonCard) {
-  const sdk = await import("https://esm.sh/@a2a-js/sdk@1.0.0/client?bundle")
-  const old = await import("https://esm.sh/@a2a-js/sdk@0.3.13/server?bundle")
+async function sdkProbe(pythonCard, bridge, clientSdk, serverSdk) {
+  const sdk = clientSdk || await import("https://esm.sh/@a2a-js/sdk@1.0.0/client?bundle")
+  const old = serverSdk || await import("https://esm.sh/@a2a-js/sdk@0.3.13/server?bundle")
   const results = {client:"@a2a-js/sdk@1.0.0",server:"@a2a-js/sdk@0.3.13",exchanges:[]}
   const handler = new old.JsonRpcTransportHandler({
     async sendMessage({message}) {
@@ -44,10 +44,10 @@ async function sdkProbe(pythonCard) {
   const good=await send(card,true,request,packet=>handler.handle(packet))
   if(good.request.method!=="message/send"||good.decoded?.pick!=="PK-InteropJS"||good.decoded.units!==2)throw Error(JSON.stringify(good))
   const purchase={skill:"fulfill",policy:"fallback",order:{id:"InteropPython",sku:"P17",qty:1,zone:"A",priority:"normal"}}
-  const full=await send(pythonCard,false,purchase,(packet,headers)=>new Promise(resolve=>{
+  const full=await send(pythonCard,false,purchase,bridge || ((packet,headers)=>new Promise(resolve=>{
     window.toPython={packet,headers}
     window.resolvePython=resolve
-  }))
+  })))
   const answer=full.decoded
   if(answer?.status!=="confirmed"||answer.amount!==85000||answer.trace.length!==6)throw Error(JSON.stringify(full))
   const picking=answer.trace.find(item=>item.agent==="picking")
@@ -55,3 +55,5 @@ async function sdkProbe(pythonCard) {
   results.pass=true
   return results
 }
+
+if (typeof module !== "undefined") module.exports = sdkProbe

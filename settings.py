@@ -3,6 +3,7 @@ import os
 AGENTS = ("coordinator", "order", "inventory", "picking", "routing", "packing", "billing")
 WORKERS = AGENTS[1:]
 PORTS = {name: 8310 + n for n, name in enumerate(AGENTS)}
+PORTS["diagnostic"] = 8410
 PORTS["dashboard"] = 8080
 CARDS = "/.well-known/agent-card.json"
 DOCKER = os.getenv("WAREHOUSE_DOCKER") == "1"

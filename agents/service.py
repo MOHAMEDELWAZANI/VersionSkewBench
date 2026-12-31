@@ -64,11 +64,16 @@ class Agent:
                     engine=legacy.ENGINE if self.protocol == "0.3" else "local 1.0 codec")
 
     def __call__(self, path, data, header):
+        if path == "/diagnostics" and self.name == "coordinator" and data is not None:
+            from protocol.diagnosis import delegate
+            return delegate(self.link, data)
         if path == "/rpc" and data is not None:
             return self.handle_rpc(data, header)
         with self.lock:
             if path == CARDS and data is None:
                 return 200, self.status()["card"]
+            if path == "/cache" and self.name == "coordinator" and data is None:
+                return 200, self.cache.copy()
             if path == "/control":
                 if data is not None:
                     self.configure(data)

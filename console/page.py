@@ -37,6 +37,7 @@ def render_page(report, sample=False):
 const art={encode(images)}
 const sample={encode(sample)}
 window.replay={encode(report)}
+{(WEB / 'diagnosis.js').read_text(encoding='utf8')}
 {(WEB / 'app.js').read_text(encoding='utf8')}
 </script></body></html>"""
 

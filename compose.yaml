@@ -1,4 +1,4 @@
-name: versionskewbench
+name: versionskewbench-next
 x-agent: &agent
   build: .
   init: true
@@ -6,6 +6,8 @@ services:
   coordinator:
     <<: *agent
     command: [serve, coordinator]
+    environment:
+      DIAGNOSTIC_ENABLED: ${DIAGNOSTIC_ENABLED:-true}
   order:
     <<: *agent
     command: [serve, order]
@@ -28,7 +30,34 @@ services:
     <<: *agent
     command: [dashboard]
     depends_on: [coordinator, order, inventory, picking, routing, packing, billing]
-    ports: ["127.0.0.1:8080:8080"]
-    volumes: ["reports:/app/runs"]
+    ports: ["127.0.0.1:${WAREHOUSE_PORT:-8080}:8080"]
+    volumes: ["reports:/app/runs", "diagnoses:/app/diagnoses:ro"]
+  mcp:
+    build: &diagnostic-build
+      context: .
+      dockerfile: diagnostic/Dockerfile
+    command: [diagnostic.server]
+    volumes:
+      - ./results/traces.json:/app/results/traces.json:ro
+      - reports:/app/runs:ro
+  diagnostic:
+    build: *diagnostic-build
+    command: [diagnostic.agent]
+    depends_on: [mcp]
+    volumes: ["diagnoses:/app/diagnoses"]
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      DIAGNOSTIC_ENABLED: ${DIAGNOSTIC_ENABLED:-true}
+      DIAGNOSTIC_TIMEOUT: ${DIAGNOSTIC_TIMEOUT:-60}
+      DIAGNOSTIC_MAX_STEPS: ${DIAGNOSTIC_MAX_STEPS:-8}
+      DIAGNOSTIC_MAX_TOKENS: ${DIAGNOSTIC_MAX_TOKENS:-8192}
+  interop:
+    profiles: [verification]
+    build:
+      context: .
+      dockerfile: interop/Dockerfile
+    volumes: ["./runs/interop:/app/runs/interop"]
 volumes:
   reports:
+  diagnoses:

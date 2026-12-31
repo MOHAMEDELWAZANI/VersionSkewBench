@@ -1,0 +1,7 @@
+*
+!diagnostic
+!protocol
+!settings.py
+**/__pycache__
+**/*.pyc
+**/.env*

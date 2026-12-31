@@ -1,0 +1,10 @@
+{
+  "name": "versionskewbench-interop",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "cd .. && python3 -m tests.chrome_bridge --node" },
+  "dependencies": {
+    "@a2a-js/sdk": "1.0.0",
+    "a2a-legacy": "npm:@a2a-js/sdk@0.3.13"
+  }
+}

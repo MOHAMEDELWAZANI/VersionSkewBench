@@ -173,6 +173,7 @@ function detail(r){
     <h2>${escapeText(o.id)} ${badge(r.verdict)}</h2><p>${o.sku} × ${o.qty} &nbsp; · &nbsp; Zone ${o.zone} &nbsp; · &nbsp; ${o.priority==="urgent"?"Urgente":"Normale"} &nbsp; · &nbsp; ${r.duration_ms} ms</p></div>${image("inspect")}</div>
     <div class="facts"><div>Attendu<b>${labels[r.expected.status]}</b></div><div>Reçu<b>${labels[r.answer.status]}</b></div><div>Réservation<b>${r.reservation?r.reservation.sku+" × "+r.reservation.qty:"Aucune"}</b></div></div>
     ${r.issues.length?'<div class="issues">'+r.issues.map(t=>'<div>'+icon("alert")+issueText(t)+'</div>').join("")+'</div>':""}
+    ${hosted?investigationPanel(r):""}
     <div class="row"><h3>Journal A2A</h3><small>${policies[r.policy]}</small></div>
     ${(r.answer.trace||[]).map((t,i)=>`<details><summary><span>${num(i+1)}</span>${image(t.agent)}<div><strong>${agents[t.agent]}</strong><small>${escapeText(t.operation||t.wanted)}</small></div>
     <small>${labels[t.decision]||escapeText(t.decision)}</small>${icon("next")}</summary>${json(t)}</details>`).join("")}

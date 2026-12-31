@@ -9,6 +9,6 @@ COPY benchmark benchmark
 COPY console console
 COPY web web
 COPY main.py settings.py verify_live.py ./
-RUN mkdir runs && chown 10001 runs
+RUN mkdir runs diagnoses && chown 10001 runs diagnoses
 USER 10001
 ENTRYPOINT ["python", "main.py"]

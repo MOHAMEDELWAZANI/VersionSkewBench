@@ -26,11 +26,11 @@ def requested(target, version, order):
     return DEFAULT[target]
 
 
-def choose(target, wanted, card, policy):
+def choose(target, wanted, card, policy, *, recorded_url=None):
     wire, url = interface(card)
     if policy == "none":
         return Plan("unchecked", "1.0", wanted)
-    if url != endpoint(target) or wire not in ("1.0", "0.3"):
+    if url != (recorded_url or endpoint(target)) or wire not in ("1.0", "0.3"):
         return Plan("incompatible", "1.0", wanted, "No known JSON-RPC interface")
     if wire != "1.0" and policy != "fallback":
         return Plan("incompatible", wire, wanted, "Protocol differs")

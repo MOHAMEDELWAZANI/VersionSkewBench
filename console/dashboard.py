@@ -20,6 +20,9 @@ class Dashboard:
                 file = session.output / name
                 if not session.state["busy"] and file.exists():
                     return 200, (EXPORTS[name], file.read_bytes())
+        elif path == "/api/diagnostics":
+            from console.diagnosis import handle
+            return handle(session, data)
         elif path == "/api/run":
             session.start(data["scenario"], data["policy"], int(data.get("seed", 42)))
             return 202, {"started": True}
